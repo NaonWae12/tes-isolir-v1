@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akses Internet Diblokir</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #e74c3c;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .upload-form {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .upload-form h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group input[type="file"] {
+            padding: 8px;
+            cursor: pointer;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .file-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .upload-btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .upload-btn:hover:not(:disabled) {
+            background: #5568d3;
+        }
+        
+        .upload-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .contact {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .contact p {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .contact strong {
+            color: #333;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .icon {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🚫</div>
+        <h1>Akses Internet Diblokir</h1>
+        
+        <div class="message">
+            Maaf, akses internet Anda saat ini sedang dibatasi.
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 Informasi</h3>
+            <p>
+                Akun Anda telah diisolir dari akses internet. Hal ini dapat terjadi karena beberapa alasan, seperti:
+            </p>
+            <ul style="margin-top: 10px; margin-left: 20px; color: #666;">
+                <li>Tagihan yang belum dibayar</li>
+                <li>Pelanggaran ketentuan layanan</li>
+                <li>Masalah teknis yang perlu diselesaikan</li>
+            </ul>
+        </div>
+        
+        <div class="upload-form">
+            <h3>📤 Upload Dokumen</h3>
+            <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 20px;">
+                Jika Anda memiliki bukti pembayaran atau dokumen pendukung, silakan upload di sini.
+            </p>
+            
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="username">Username Hotspot (opsional)</label>
+                    <input type="text" id="username" name="username" placeholder="Masukkan username hotspot Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reason">Keterangan (opsional)</label>
+                    <textarea id="reason" name="reason" placeholder="Contoh: Sudah melakukan pembayaran via transfer bank pada tanggal..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="file">Pilih File</label>
+                    <input type="file" id="file" name="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" required>
+                    <div class="file-info">
+                        Format yang didukung: Gambar (JPG, PNG, GIF), PDF, Dokumen (DOC, DOCX, XLS, XLSX). Maksimal 10MB.
+                    </div>
+                </div>
+                
+                <button type="submit" class="upload-btn" id="uploadBtn">
+                    Upload File
+                </button>
+                
+                <div class="success-message" id="successMessage">
+                    ✅ File berhasil diupload! Terima kasih. Admin akan meninjau dokumen Anda.
+                </div>
+                
+                <div class="error-message" id="errorMessage">
+                    ❌ Gagal upload file. Silakan coba lagi atau hubungi administrator.
+                </div>
+            </form>
+        </div>
+        
+        <div class="contact">
+            <p>
+                Untuk informasi lebih lanjut atau mengaktifkan kembali akses internet Anda, 
+                silakan hubungi <strong>Customer Service</strong> atau <strong>Administrator</strong>.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('uploadForm');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const fileInput = document.getElementById('file');
+        
+        // Get API URL (relative to current page)
+        const apiBaseUrl = window.location.origin;
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Disable button
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Mengupload...';
+            
+            try {
+                const formData = new FormData(form);
+                
+                const response = await fetch(`${apiBaseUrl}/api/upload/upload`, {
+                    method: 'POST',
+                    body: formData,
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    successMessage.style.display = 'block';
+                    form.reset();
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    errorMessage.textContent = data.error || 'Gagal upload file';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                errorMessage.textContent = 'Terjadi kesalahan saat upload. Pastikan koneksi internet stabil.';
+                errorMessage.style.display = 'block';
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = 'Upload File';
+            }
+        });
+        
+        // Show file name when selected
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const fileInfo = fileInput.nextElementSibling;
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                fileInfo.textContent = `File dipilih: ${file.name} (${fileSize} MB)`;
+                
+                // Check file size
+                if (file.size > 10 * 1024 * 1024) {
+                    fileInfo.textContent = '⚠️ File terlalu besar! Maksimal 10MB.';
+                    fileInfo.style.color = '#e74c3c';
+                    uploadBtn.disabled = true;
+                } else {
+                    fileInfo.style.color = '#666';
+                    uploadBtn.disabled = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
